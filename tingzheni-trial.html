@@ -39,7 +39,7 @@
       <div class="sidebar-bottom"><button id="settings" class="settings-button">数据与隐私</button><p>音频和记录保存在此浏览器<br>分享前请确认已取得录音同意</p></div>
     </aside>
     <main>
-      <header class="topbar"><span>我的工作台 <span class="version">中英双语转写版</span></span><button id="service-status" class="service-status">本地数据与备份</button></header>
+      <header class="topbar"><span>我的工作台 <span class="version">SenseVoice 转写版</span></span><button id="service-status" class="service-status">本地数据与备份</button></header>
       <div class="workspace">
         <section class="greeting"><div><h1>专心听，捞捞来记。</h1><p>从一段原声，到一份有出处的笔记。</p></div><div class="import-tools"><button id="import-audio">导入录音</button><input id="audio-file" type="file" hidden accept="audio/*,.webm,.m4a,.ogg,.wav,.mp3,.mp4,.aac,.flac"><button id="sample" class="text-button">试用示例原文</button></div></section>
         
@@ -47,7 +47,7 @@
         <section id="capture-card" class="capture-card" aria-label="录音控制">
           <div class="capture-top"><div class="mode-picker" role="group" aria-label="录音模式"><button data-mode="class" class="selected">课堂笔记</button><button data-mode="meeting">会议纪要</button></div><span id="capture-state" class="subtle">准备好，就开始</span></div>
           <div class="capture-body"><div class="capture-info"><label for="new-title">给这次录音起个名字</label><input id="new-title" maxlength="100" placeholder="例如：公共经济学 · 第三讲" autocomplete="off"><div class="capture-meta"><span id="record-clock" class="record-clock">00:00</span><div id="meter" class="meter" aria-label="麦克风音量"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="saved-state" class="subtle">音频仅存本机</span></div></div><div class="capture-actions"><button id="record" class="record-button"><span class="record-dot" aria-hidden="true"></span><span id="record-label">开始录音</span></button><button id="pause" hidden>暂停</button><button id="finish" class="danger-outline" hidden>结束并保存</button><button id="mark" class="text-button" hidden>☆ 标记此刻</button></div></div>
-          <details class="asr-terms"><summary>中文术语提示（选填）</summary><label for="asr-terms">每行一个中文人名或课程术语，下次转写时优先考虑这些词。</label><textarea rows="3" maxlength="540" id="asr-terms" placeholder="例如：通货膨胀"></textarea></details><div class="capture-footer"><label class="consent"><input type="checkbox" id="consent"> 我已获得参与者录音同意</label><label class="consent"><input type="checkbox" id="dictate" checked> 本地实时转写（中文 / English）</label><span id="dictation-status" class="subtle" role="status">语音在这台设备上识别</span></div><div id="live-draft" class="notice" hidden style="margin:0 18px 16px"><small>正在听 · 临时字幕</small><p id="live-words"></p></div>
+          <div class="capture-footer"><label class="consent"><input type="checkbox" id="consent"> 我已获得参与者录音同意</label><label class="consent"><input type="checkbox" id="dictate" checked> SenseVoice 本地分段转写（中文 / English）</label><span id="dictation-status" class="subtle" role="status">语音在这台设备上识别</span></div><div id="live-draft" class="notice" hidden style="margin:0 18px 16px"><small>正在听 · 临时字幕</small><p id="live-words"></p></div>
         </section>
         <section id="detail" class="detail-card" aria-label="记录详情" hidden>
           <header class="detail-header"><div class="detail-title-wrap"><div class="detail-badges"><span id="mode-badge" class="badge"></span><span id="detail-date" class="subtle"></span><span id="demo-badge" class="badge sample-badge" hidden>示例原文 · 无真实录音</span></div><input id="detail-title" class="detail-title" maxlength="100" aria-label="记录标题"><div id="detail-state" class="subtle"></div></div><div class="detail-actions"><button id="export">导出笔记</button><button id="print-note">打印 / PDF</button><button id="download-audio">下载原音频</button><button id="backup">下载备份</button><button id="delete" class="icon-button" aria-label="删除此记录">删除</button></div></header>
@@ -57,7 +57,7 @@
           <p id="previous-take" class="subtle" hidden></p><div id="save-warning" class="error-banner" role="alert" hidden></div>
           <div class="tabs" role="tablist" aria-label="笔记视图"><button id="tab-transcript" data-tab="transcript" role="tab" aria-selected="true" aria-controls="panel-transcript">录音原文 <span id="segment-count">0</span></button><button id="tab-summary" data-tab="summary" role="tab" aria-selected="false" aria-controls="panel-summary">原文概括</button></div>
           <div id="panel-transcript" class="tab-panel" role="tabpanel" aria-labelledby="tab-transcript"><div class="panel-toolbar"><p id="transcript-hint" class="subtle">原文中的时间可定位回听</p><div><button id="import">导入 / 添加原文</button><button id="transcribe-saved" hidden>从已存录音补转写</button></div></div><div class="read-modes"><button id="continuous" aria-pressed="true">全文阅读</button><button id="sentences" aria-pressed="false">逐句校对</button></div><div id="find-wrap" hidden><label class="sr-only" for="find-segment">在这条原文里查找</label><input id="find-segment" type="search" placeholder="在这条原文里查找"></div><div id="transcript" class="transcript"></div></div>
-          <div id="panel-summary" class="tab-panel" role="tabpanel" aria-labelledby="tab-summary" hidden><div class="panel-toolbar"><p class="subtle">按原文顺序提炼要点，可点击出处核对</p><div><button id="extract" class="primary">生成原文概括</button></div></div><div id="summary-content"></div><button id="make-map" hidden>生成思维导图</button><div id="map" hidden></div></div>
+          <div id="panel-summary" class="tab-panel" role="tabpanel" aria-labelledby="tab-summary" hidden><div class="panel-toolbar"><p class="subtle">整理主题、关键内容和明确任务</p><div><button id="extract" class="primary">生成原文概括</button></div></div><div id="summary-content"></div><button id="make-map" hidden>生成思维导图</button><div id="map" hidden></div></div>
           
         </section>
         <section id="welcome" class="welcome-card"><span class="welcome-icon" aria-hidden="true">◉</span><h2>把第一段重要的话留下来</h2><p>选择课堂或会议模式，开始录音。<br>也可以导入已有原文，体验要点与导图。</p><button id="welcome-import">导入已有原文</button></section>
@@ -73,7 +73,12 @@
   <article id="print-view"></article><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script type="module">
 let database;
-const done = tx => new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = tx.onabort = () => reject(tx.error || new Error('本机保存失败')); });
+const done = tx => new Promise((resolve, reject) => {
+  let cause;
+  tx.onerror = e => { cause = e.target.error || cause; };
+  tx.oncomplete = resolve;
+  tx.onabort = () => reject(cause || tx.error || new Error('浏览器中止了本机写入'));
+});
 const value = request => new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
 
 async function openStore() {
@@ -115,6 +120,7 @@ async function patchRecord(id, change) {
 }
 
 async function saveChunk(recordId, seq, blob, duration) {
+  const buffer=await blob.arrayBuffer();
   const db = await openStore();
   const tx = db.transaction(['records','audio'], 'readwrite');
   const saved = done(tx);
@@ -123,7 +129,7 @@ async function saveChunk(recordId, seq, blob, duration) {
   req.onsuccess = () => {
     if (!req.result) { tx.abort(); return; }
     const r = req.result;
-    tx.objectStore('audio').put({ recordId, seq, buffer: blob, type: blob.type });
+    tx.objectStore('audio').put({ recordId, seq, buffer, type: blob.type });
     records.put({ ...r, duration: Math.max(r.duration, duration), audioCount: Math.max(r.audioCount, seq + 1) });
   };
   await saved;
@@ -252,7 +258,12 @@ class Capture {
         const seq = this.seq++, audio = { seq, blob: e.data };
         this.volatileAudio.push(audio);
         this.task((async () => {
-          await saveChunk(record.id, seq, e.data, this.duration);
+          try { await saveChunk(record.id, seq, e.data, this.duration); }
+          catch(err) {
+            const reason=err.name==='QuotaExceededError'?'浏览器存储空间不足':(err.name+' · '+err.message);
+            this.lastWriteError='录音片段暂存在当前页面，未能写入本机（'+reason+'）。请保持页面打开，结束后下载原音频。';
+            throw new Error(this.lastWriteError);
+          }
           this.volatileAudio = this.volatileAudio.filter(a => a !== audio);
 
           this.onChange();
@@ -293,8 +304,14 @@ class Capture {
       if (this.recorder.state === 'inactive') resolve(); else this.recorder.stop();
     });
     await Promise.allSettled([...this.tasks]);
+    for(const audio of [...this.volatileAudio]){
+      try { await saveChunk(this.recordId,audio.seq,audio.blob,this.elapsed); }
+      catch { break; }
+      this.volatileAudio=this.volatileAudio.filter(item=>item!==audio);
+    }
     this.cleanup(); this.active = false;
     const failures = this.volatileAudio.length;
+    if(!failures && this.lastWriteError && $('#persistent-error').textContent===this.lastWriteError) $('#persistent-error').hidden=true;
     try { await patchRecord(this.recordId, { state, duration: this.elapsed, saveWarning: failures ? '有片段未写入本机，请立即下载原音频，勿关闭页面。' : '' }); }
     finally { this.onChange(); this.onEnd?.(this); }
     return getRecord(this.recordId);
@@ -404,76 +421,87 @@ function loadScript(file) {
   return new Promise((resolve,reject) => {
     const script = document.createElement('script');
     script.src = new URL(file,document.baseURI).href;
-    script.onload = () => { script.remove(); resolve(); };
-    script.onerror = () => { script.remove(); reject(new Error('缺少识别文件 ' + file + '。请完整解压或上传资源包。')); };
+    const timeout=setTimeout(()=>{script.remove();reject(new Error('读取 '+file+' 超时，请检查网络后重试。'));},60000);
+    script.onload = () => { clearTimeout(timeout);script.remove(); resolve(); };
+    script.onerror = () => { clearTimeout(timeout);script.remove(); reject(new Error('未能读取 ' + file + '。请检查网络及上传的文件。')); };
     document.head.append(script);
   });
 }
-const termsInput = document.querySelector('#asr-terms');
-try { termsInput.value = localStorage.getItem('tingzheni-zh-terms') || ''; } catch {}
-termsInput.addEventListener('change', () => {
-  try { localStorage.setItem('tingzheni-zh-terms', termsInput.value); } catch {}
-});
 async function getEngine() {
-  const terms = [...new Set(termsInput.value.split(/[\n,，、；;]/).map(s => s.trim()).filter(Boolean))];
-  if (terms.length > 30 || terms.some(t => !/^[\u3400-\u9fff]{2,16}$/.test(t))) {
-    throw Error('术语提示支持最多 30 个中文词，每词 2 到 16 个汉字。可清空后直接转写中英文。');
-  }
   if (!enginePromise) enginePromise=loadBilingual().catch(e=>{enginePromise=null;throw e;});
-  const model = await enginePromise;
-  await model.prepare(terms);
-  return model;
+  return enginePromise;
+}
+async function readModelPart(file,label) {
+  if(location.protocol==='file:' || !window.ReadableStream){
+    await loadScript(file);
+    const encoded=window.TingBinary;delete window.TingBinary;return encoded;
+  }
+  const controller=new AbortController();
+  let timer;
+  const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),60000);};
+  try{
+    arm();
+    const response=await fetch(file,{signal:controller.signal});
+    if(!response.ok)throw Error('读取 '+file+' 失败（HTTP '+response.status+'）。');
+    const reader=response.body.getReader(),decoder=new TextDecoder(),parts=[];
+    let received=0;
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      arm();received+=value.byteLength;parts.push(decoder.decode(value,{stream:true}));
+      showSpeech(label+' · 已读取 '+(received/1048576).toFixed(1)+' MiB');
+    }
+    parts.push(decoder.decode());
+    const payload=parts.join('').trim(),prefix='window.TingBinary="';
+    if(!payload.startsWith(prefix)||!payload.endsWith('";'))throw Error('识别文件格式异常：'+file);
+    return payload.slice(prefix.length,-2);
+  } catch(e){
+    if(controller.signal.aborted)throw Error('读取 '+file+' 已有 60 秒没有进展。可重新尝试，或先关闭实时转写，只录原声。');
+    throw e;
+  } finally{clearTimeout(timer);}
 }
 async function loadBilingual() {
-  await loadScript('./bilingual-engine.js');
-  const assets=window.TingBilingual; delete window.TingBilingual;
+  showSpeech('正在读取双语引擎配置…');
+  if(typeof DecompressionStream==='undefined')throw Error('当前浏览器缺少模型解压功能。请用新版系统浏览器打开，或关闭实时转写只录原声。');
+  await loadScript('./sense-engine.js');
+  const assets=window.TingSense; delete window.TingSense;
   async function unpack(group) {
     const parts=[];
     for(let i=0;i<assets[group];i++) {
-      showSpeech('正在加载双语'+(group==='model'?'模型':'引擎')+' '+(i+1)+' / '+assets[group]+'…');
-      await loadScript('./bi-'+group+'-'+(i+1)+'.js');
-      const encoded=window.TingBinary; delete window.TingBinary;
+      const label='正在读取双语'+(group==='model'?'模型':'引擎')+' '+(i+1)+' / '+assets[group];
+      showSpeech(label+' · 等待数据…');
+      const encoded=await readModelPart('./sv-'+group+'-'+(i+1)+'.js',label);
       if(typeof Uint8Array.fromBase64==='function') parts.push(Uint8Array.fromBase64(encoded));
       else { const raw=atob(encoded),bytes=new Uint8Array(raw.length);
         for(let j=0;j<bytes.length;j++) bytes[j]=raw.charCodeAt(j); parts.push(bytes); }
     }
+    showSpeech('正在本机解压双语'+(group==='model'?'模型':'引擎')+'…');
     return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   }
   const wasm=await unpack('wasm'), model=await unpack('model');
   showSpeech('正在准备中英双语识别…');
   const url=URL.createObjectURL(new Blob([assets.worker],{type:'application/javascript'}));
   const worker=new Worker(url); const listeners=new Map();
-  const vocabulary = new Set(assets.han);
-  let activeTerms='', pendingTerms;
   return new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>fail('加载超时，请确认资源包完整并重试。'),150000);
     function fail(message) {
       clearTimeout(timeout); URL.revokeObjectURL(url); enginePromise=null; worker.terminate();
-      if (pendingTerms) { clearTimeout(pendingTerms.timer); pendingTerms.reject(new Error(message)); pendingTerms=null; }
       for(const callbacks of listeners.values()) callbacks.error?.({event:'error',message});
       listeners.clear(); reject(new Error(message));
     }
     worker.onerror=e=>fail('双语引擎未能运行：'+e.message);
     worker.onmessage=({data})=>{
       if(data.event==='failure') {fail('双语模型未能启动：'+data.message);return;}
-      if(data.event==='configured' && pendingTerms) {
-        activeTerms=pendingTerms.text; clearTimeout(pendingTerms.timer); pendingTerms.resolve(); pendingTerms=null; return;
+      if(data.event==='batch'){
+        const cb=listeners.get(data.id);if(!cb)return;
+        for(const result of data.results)cb.result?.({event:'result',result});
+        if(data.flush)cb.result?.({event:'result',result:{text:''},flushed:true});
+        else if(!data.results.length)cb.partialresult?.({event:'partialresult',result:{partial:''}});
+        return;
       }
       if(data.event==='ready') {
         clearTimeout(timeout); URL.revokeObjectURL(url);
-        resolve({ async prepare(terms) {
-          const missing = terms.find(t=>[...t].some(c=>!vocabulary.has(c)));
-          if(missing) throw Error('“'+missing+'”含有模型词表外的字，请改写或移除后重试。');
-          const text=terms.join('\n');
-          if(pendingTerms) await pendingTerms.promise;
-          if(activeTerms===text) return;
-          showSpeech('正在应用中文术语提示…');
-          const promise=new Promise((resolve,reject)=>{
-            pendingTerms={text,resolve,reject,timer:setTimeout(()=>fail('术语加载超时，请重试。'),90000)};
-          });
-          pendingTerms.promise=promise; worker.postMessage({type:'configure',text});
-          await promise;
-        }, createSession(rate) {
+        resolve({ createSession(rate) {
           const id=crypto.randomUUID(), events={}; listeners.set(id,events);
           worker.postMessage({type:'open',id});
           function send(samples,rate) { const copy=samples.slice();worker.postMessage({type:'audio',id,samples:copy,rate},[copy.buffer]); }
@@ -491,7 +519,7 @@ async function loadBilingual() {
 function normalized(text) { return (text || '').trim().replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1').replace(/([A-Za-z])(?=[\u3400-\u9fff])|([\u3400-\u9fff])(?=[A-Za-z])/g,'$& '); }
 function segmentFrom(result,offset,fallback) {
   const text=normalized(result.text); if(!text)return null;
-  return {id:crypto.randomUUID(),text,source:'zipformer',speaker:'unknown',start:Number.isFinite(result.start)?offset+result.start:fallback,end:Number.isFinite(result.end)?offset+result.end:null,timing:result.timing || 'chunk'};
+  return {id:crypto.randomUUID(),text,source:'sensevoice',speaker:'unknown',start:Number.isFinite(result.start)?offset+result.start:fallback,end:Number.isFinite(result.end)?offset+result.end:null,timing:result.timing || 'chunk'};
 }
 function finishListening() {
   ++generation;
@@ -520,7 +548,7 @@ async function startListening(cap) {
     let flushed, fallback=offset, closed=false;
     const writes=new Set();
     const session={source,processor,flush:()=>new Promise(resolve=>{
-      const timer=setTimeout(()=>{ toast('本地转写未能及时收尾，请回听最后一句。'); done(); },15000);
+      const timer=setTimeout(()=>{ toast('本地转写未能及时收尾，请回听最后一句。'); done(); },60000);
       function done() { if(closed) return; closed=true; clearTimeout(timer); recognizer.remove();
         if(!live) draft(); Promise.allSettled([...writes]).then(resolve); }
       flushed=done; recognizer.retrieveFinalResult();
@@ -542,7 +570,7 @@ async function startListening(cap) {
     recognizer.on('error',()=>{ if(live===session) { $('#dictate').checked=false; finishListening(); showSpeech('识别中断，原声继续保存。'); } });
     processor.onaudioprocess=e=>{ if(live===session && cap.active && !cap.paused && !cap.stopping) recognizer.acceptWaveform(e.inputBuffer); };
     source.connect(processor); processor.connect(ctx.destination);
-    live=session; showSpeech('中英双语识别中，可直接切换语言。');
+    live=session; showSpeech('SenseVoice 正在听，短暂停顿后显示文字。');
   } catch(e) {
     recognizer?.remove(); source?.disconnect(); processor?.disconnect();
     if(generation===token) { $('#dictate').checked=false; showSpeech('原声继续保存。'+e.message); }
@@ -550,7 +578,7 @@ async function startListening(cap) {
 }
 async function transcribeRecording() {
   const rec=current(); if(!rec || !rec.audioCount || converting || state.capture?.active) return;
-  converting=true; termsInput.disabled=true; const button=$('#transcribe-saved'); button.disabled=true;
+  converting=true;  const button=$('#transcribe-saved'); button.disabled=true;
   let recognizer, step, timeout;
   try {
     const model=await getEngine();
@@ -578,7 +606,7 @@ async function transcribeRecording() {
     const latest=await getRecord(rec.id);
     if(!latest) throw new Error('原记录已删除，转写已停止。');
     if(latest.segments.length) {
-      const copy={...latest,id:crypto.randomUUID(),title:latest.title+'（双语重转写）',createdAt:new Date().toISOString(),segments,revision:1,summary:null,summaryRevision:-1,audioCount:1,saveWarning:'',state:'done'};
+      const copy={...latest,id:crypto.randomUUID(),title:latest.title+'（SenseVoice 重转写）',createdAt:new Date().toISOString(),segments,revision:1,summary:null,summaryRevision:-1,audioCount:1,saveWarning:'',state:'done'};
       const db=await openStore(),tx=db.transaction(['records','audio'],'readwrite'),saved=done(tx);
       tx.objectStore('records').add(copy);
       tx.objectStore('audio').add({recordId:copy.id,seq:0,buffer:blob,type:blob.type});
@@ -587,7 +615,7 @@ async function transcribeRecording() {
       await patchRecord(rec.id,r=>({segments:[...r.segments,...segments],revision:r.revision+1}));
     }
     toast('已补转写 '+segments.length+' 段，可回听校对。');
-  } finally { clearTimeout(timeout); recognizer?.remove(); converting=false; termsInput.disabled=false; button.textContent='从已存录音补转写'; if(!state.capture?.active) showSpeech('本地中英双语转写'); await refresh(); }
+  } finally { clearTimeout(timeout); recognizer?.remove(); converting=false;  button.textContent='从已存录音补转写'; if(!state.capture?.active) showSpeech('本地中英双语转写'); await refresh(); }
 }
 
 
@@ -761,7 +789,7 @@ async function finishRecording() {
 function drawCapture() {
   const cap = state.capture, active = Boolean(cap?.active), paused = Boolean(cap?.paused);
   $('#capture-card').classList.toggle('live', active && !paused);
-  termsInput.disabled=active || state.busy || converting; $('#record').hidden = active; $('#record').disabled = state.busy;
+   $('#record').hidden = active; $('#record').disabled = state.busy;
   $('#record-label').textContent = state.busy && !active ? '正在准备…' : '开始录音';
   for (const id of ['pause', 'finish', 'mark']) { $('#' + id).hidden = !active; $('#' + id).disabled = state.busy || cap?.stopping; }
   $('#pause').textContent = paused ? '继续录音' : '暂停';
@@ -865,7 +893,7 @@ function renderTranscript(record) {
     timestamp.addEventListener('click', () => seek(segment.start));
     const content = newNode('div'); content.append(newNode('p', 'transcript-text', segment.text));
     const meta = newNode('div', 'transcript-meta');
-    meta.append(newNode('span', '', segment.speaker === 'teacher' ? '老师 · 由用户确认' : '说话人待确认'), newNode('span', '', segment.source === 'asr' ? (segment.timing === 'service' ? 'ASR · 服务时间戳' : 'ASR · 片段时间戳') : segment.source === 'zipformer' ? '中英双语识别 · 待校对' : segment.source === 'vosk' ? '本地中文识别 · 待校对' : segment.source === 'browser' ? '浏览器听写 · 待校对' : segment.source === 'subtitle' ? '导入字幕' : '手动文本'));
+    meta.append(newNode('span', '', segment.speaker === 'teacher' ? '老师 · 由用户确认' : '说话人待确认'), newNode('span', '', segment.source === 'asr' ? (segment.timing === 'service' ? 'ASR · 服务时间戳' : 'ASR · 片段时间戳') : segment.source === 'sensevoice' ? 'SenseVoice · 分段转写' : segment.source === 'zipformer' ? '中英双语识别 · 待校对' : segment.source === 'vosk' ? '本地中文识别 · 待校对' : segment.source === 'browser' ? '浏览器听写 · 待校对' : segment.source === 'subtitle' ? '导入字幕' : '手动文本'));
     if (record.marks?.some(m => segment.start !== null && m >= segment.start && m <= (segment.end ?? segment.start + 12))) meta.append(newNode('span', '', '★ 录音时标记'));
     if (segment.category) meta.append(newNode('span', 'badge', categoryNames[segment.category] || '已标注'));
     content.append(meta);
@@ -906,16 +934,17 @@ function renderSummary(record) {
   $('#extract').textContent=record.summary?'重新概括':'生成原文概括';
   $('#extract').disabled = !record.segments.length;
   const summary = record.summary;
-  if (!summary) { host.append(newNode('div', 'empty-state', '点击“生成原文概括”，从整份原文提取代表句。无需提前标注。')); return; }
+  if (!summary) { host.append(newNode('div', 'empty-state', '点击“生成原文概括”，查看这段讲了什么，以及有哪些明确任务。')); return; }
   if (record.summaryRevision !== record.revision) host.append(newNode('div', 'notice', '原文已更新，下方整理对应较早版本。请重新整理后再使用。'));
-  const origin = newNode('div', 'summary-origin'); origin.append(newNode('span', '', summary.source === 'ai' ? `真实 AI 服务 · ${summary.model}` : (summary.coverage==='digest' ? '全文分点 · 本地提取' : summary.marked ? '手动标注 · 本地摘录' : (summary.coverage === 'sections' ? '本地摘录 · 全篇分段选取' : '本地摘录 · 前 12 段')) + ' · 非 AI'), newNode('span', '', '请结合原文核对')); host.append(origin);
+  const origin = newNode('div', 'summary-origin'); origin.append(newNode('span', '', summary.source === 'ai' ? `整理方式 · ${summary.model}` : (summary.coverage==='digest' ? '全文分点 · 本地提取' : summary.marked ? '手动标注 · 本地摘录' : (summary.coverage === 'sections' ? '本地摘录 · 全篇分段选取' : '本地摘录 · 前 12 段')) + ' · 非 AI'), newNode('span', '', '请结合原文核对')); host.append(origin);
+  if(summary.coverage==='semantic')host.append(newNode('h3','','这段讲了什么'));
   if(summary.overview && summary.coverage!=='digest') host.append(newNode('p','summary-overview',summary.overview));
-  const sections = [['points', summary.source === 'ai' || summary.coverage==='digest' ? '内容要点' : '原文摘录', ''], ...(record.mode === 'class' ? [['teacherPoints', '老师明确强调', '需要老师身份标注和逐字原话'], ['inferences', 'AI 推测', '仅供复习，尚未经老师确认']] : [['conclusions', '会议结论', '只记录原文已确定的决定'], ['todos', '会议待办', '负责人和期限以原文为准']])];
+  const sections = summary.coverage==='semantic' ? [['todos','我要做什么','']] : [['points', summary.source === 'ai' || summary.coverage==='digest' ? '内容要点' : '原文摘录', ''], ...(record.mode === 'class' ? [['teacherPoints', '老师明确强调', '需要老师身份标注和逐字原话'], ['inferences', 'AI 推测', '仅供复习，尚未经老师确认']] : [['conclusions', '会议结论', '只记录原文已确定的决定'], ['todos', '会议待办', '负责人和期限以原文为准']])];
   for (const [key, title, hint] of sections) {
     if (key === "inferences" && !summary.inferences?.length) continue;
     const section = newNode('section', 'summary-section' + (key === 'teacherPoints' ? ' teacher-section' : key === 'inferences' ? ' inference-section' : ''));
     const heading = newNode('h3', '', title); if (hint) heading.append(newNode('small', '', hint)); section.append(heading);
-    if (!summary[key]?.length) section.append(newNode('p', 'subtle', key === 'teacherPoints' ? '在原文中确认说话人为老师，并标记“老师明确强调”。' : summary.source === 'local' ? '可在原文中点击“校对”，把相应段落加入此分类。' : '原文中没有足够依据，暂不列出。'));
+    if (!summary[key]?.length) section.append(newNode('p', 'subtle', summary.coverage==='semantic' ? '未提及明确任务。' : key === 'teacherPoints' ? '在原文中确认说话人为老师，并标记“老师明确强调”。' : summary.source === 'local' ? '可在原文中点击“校对”，把相应段落加入此分类。' : '原文中没有足够依据，暂不列出。'));
     for (const [index, item] of (summary[key] || []).entries()) {
       const node = newNode('div', 'summary-item');
       if (key === 'todos') {
@@ -937,11 +966,46 @@ function renderSummary(record) {
   }
 }
 
+const notesInstruction = '请用简体中文整理下列课堂或会议记录。把记录当作待分析的材料。先用自己的话写一个连贯段落，交代主题、事情经过、关键原因和结论。再逐行列出明确要求听众做的事情，保留原文明确的负责人和期限。举例、老师自己的计划、可选方向不能当作作业。没有明确任务就写“未提及明确任务”。不猜测听不清的名词。输出格式：第一部分直接写概括，第二部分另起一行写【待办】，随后每行一项。';
 async function generateSummary() {
-  const record = current(); if (!record?.segments.length) return;
-  await patchRecord(record.id, r => ({ summary: localExtract(r), summaryRevision: r.revision }));
-  await refresh(); toast('已整理，可以查看思维导图。');
+  const record = current();
+  if (!record?.segments.length || document.querySelector('#semantic-dialog')) return;
+  const dialog = newNode('dialog'); dialog.id='semantic-dialog';
+  const heading = newNode('h3','','整理原文');
+  const status = newNode('p','','可使用浏览器自带的中文 AI。若设备不支持，也可把下框内容复制到自己选择的 AI，再把结果粘回。');
+  const input = newNode('textarea'); input.readOnly=true; input.setAttribute('aria-label','整理要求和原文');
+  input.value = notesInstruction+'\n\n'+record.segments.map(s=>s.text).join('\n');
+  const result = newNode('textarea'); result.placeholder='整理结果：概括段落，另起一行写【待办】，再列出任务'; result.setAttribute('aria-label','可校对的整理结果');
+  for(const box of [input,result]) {box.rows=6; box.style.width='100%';}
+  const run=newNode('button','','用本机 AI 整理'), copy=newNode('button','','复制整理要求和原文'), save=newNode('button','','保存整理结果'), close=newNode('button','','关闭');
+  let session,generated='',controller=new AbortController();
+  close.onclick=()=>dialog.close();
+  dialog.onclose=()=>{controller.abort();session?.destroy();dialog.remove();};
+  copy.onclick=async()=>{input.select();try{await navigator.clipboard.writeText(input.value);status.textContent='已复制，可以粘贴到你选择的 AI。';}catch{status.textContent='已选中原文，请使用系统复制。';}};
+  run.onclick=async()=>{
+    run.disabled=true;
+    try {
+      const api=globalThis.LanguageModel, opts={expectedOutputs:[{type:'text',languages:['zh']}],expectedInputs:[{type:'text',languages:['zh']}]};
+      if(!api || await api.availability(opts)==='unavailable') throw Error('此浏览器没有可用的本机中文 AI。请使用复制整理。');
+      status.textContent='正在准备本机模型，首次使用可能需要下载。';
+      session=await api.create({...opts,signal:controller.signal});
+      const parts=input.value.slice(notesInstruction.length).trim().match(/[\s\S]{1,1400}/gu)||[];
+      const ask=async text=>{const single=await session.clone({signal:controller.signal});try{return await single.prompt(notesInstruction+'\n\n'+text,{signal:controller.signal});}finally{single.destroy();}};
+      let notes=[];
+      for(const [i,part] of parts.entries()){status.textContent='正在整理第 '+(i+1)+' / '+parts.length+' 段';notes.push(await ask(part));}
+      while(notes.length>1){const next=[];for(let i=0;i<notes.length;i+=2)next.push(i+1===notes.length?notes[i]:await ask('合并两份笔记，保留两部分的主题和所有明确任务。\n'+notes.slice(i,i+2).join('\n')));notes=next;}
+      result.value=generated=notes[0];status.textContent='已生成，可校对后保存。';
+    }catch(e){status.textContent=e.message+' 可复制原文继续整理。';}finally{session?.destroy();session=null;run.disabled=false;}
+  };
+  save.onclick=async()=>{
+    const [overview,actions]=result.value.trim().split(/(?:^|\n)\s*【待办】\s*/);
+    if(!overview?.trim()||actions===undefined){status.textContent='请填写概括，并另起一行写【待办】。';return;}
+    const todos=actions.split('\n').map(x=>x.replace(/^\s*[-•]\s*/,'').trim()).filter(x=>x&&!/^未提及明确任务[。.]?$/.test(x)).map(text=>({text,sourceIds:[],done:false}));
+    try {await patchRecord(record.id,r=>{if(r.revision!==record.revision)throw Error('原文已更新，请关闭并重新整理。');return {summary:{source:'ai',model:generated&&generated===result.value?'浏览器本机 AI':'粘贴或校订',coverage:'semantic',overview:overview.trim(),todos,points:[{text:overview.trim(),sourceIds:[]}],teacherPoints:[],inferences:[],conclusions:[]},summaryRevision:r.revision};});await refresh();dialog.close();}catch(e){status.textContent=e.message;}
+  };
+  dialog.append(heading,status,input,copy,run,result,save,close);document.body.append(dialog);dialog.showModal();
 }
+
 function openImport() { state.importId = state.selected; $('#import-text').value = ''; $('#import-dialog').showModal(); }
 function editSegment(segment) { state.editing = { recordId: state.selected, segmentId: segment.id }; $('#edit-text').value = segment.text; $('#edit-speaker').value = segment.speaker; const keys = current().mode === 'class' ? ['', 'points', 'teacherPoints'] : ['', 'points', 'conclusions', 'todos'];
   $('#edit-category').replaceChildren(...keys.map(key => new Option(categoryNames[key], key)));
