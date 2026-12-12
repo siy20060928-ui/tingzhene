@@ -47,7 +47,7 @@
         <section id="capture-card" class="capture-card" aria-label="录音控制">
           <div class="capture-top"><div class="mode-picker" role="group" aria-label="录音模式"><button data-mode="class" class="selected">课堂笔记</button><button data-mode="meeting">会议纪要</button></div><span id="capture-state" class="subtle">准备好，就开始</span></div>
           <div class="capture-body"><div class="capture-info"><label for="new-title">给这次录音起个名字</label><input id="new-title" maxlength="100" placeholder="例如：公共经济学 · 第三讲" autocomplete="off"><div class="capture-meta"><span id="record-clock" class="record-clock">00:00</span><div id="meter" class="meter" aria-label="麦克风音量"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="saved-state" class="subtle">音频仅存本机</span></div></div><div class="capture-actions"><button id="record" class="record-button"><span class="record-dot" aria-hidden="true"></span><span id="record-label">开始录音</span></button><button id="pause" hidden>暂停</button><button id="finish" class="danger-outline" hidden>结束并保存</button><button id="mark" class="text-button" hidden>☆ 标记此刻</button></div></div>
-          <div class="capture-footer"><label class="consent"><input type="checkbox" id="consent"> 我已获得参与者录音同意</label><label class="consent"><input type="checkbox" id="dictate" checked> SenseVoice 本地分段转写（中文 / English）</label><span id="dictation-status" class="subtle" role="status">语音在这台设备上识别</span></div><div id="live-draft" class="notice" hidden style="margin:0 18px 16px"><small>正在听 · 临时字幕</small><p id="live-words"></p></div>
+          <div class="capture-footer"><label class="consent"><input type="checkbox" id="consent"> 我已获得参与者录音同意</label><label class="consent"><input type="checkbox" id="dictate" checked> SenseVoice 本地分段转写（中文 / English）</label><span id="dictation-status" class="subtle" role="status">语音在这台设备上识别</span></div><div style="margin:10px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><progress id="model-progress" max="100" value="0" style="accent-color:#285e50;height:8px"></progress><span class="subtle" id="model-status" role="status">准备转写引擎</span><button id="retry-engine" hidden>重试加载</button></div><div id="live-draft" class="notice" hidden style="margin:0 18px 16px"><small>正在听 · 临时字幕</small><p id="live-words"></p></div>
         </section>
         <section id="detail" class="detail-card" aria-label="记录详情" hidden>
           <header class="detail-header"><div class="detail-title-wrap"><div class="detail-badges"><span id="mode-badge" class="badge"></span><span id="detail-date" class="subtle"></span><span id="demo-badge" class="badge sample-badge" hidden>示例原文 · 无真实录音</span></div><input id="detail-title" class="detail-title" maxlength="100" aria-label="记录标题"><div id="detail-state" class="subtle"></div></div><div class="detail-actions"><button id="export">导出笔记</button><button id="print-note">打印 / PDF</button><button id="download-audio">下载原音频</button><button id="backup">下载备份</button><button id="delete" class="icon-button" aria-label="删除此记录">删除</button></div></header>
@@ -271,7 +271,7 @@ class Capture {
       };
       this.recorder.onerror = () => { this.onError(new Error('录音器发生错误，已收到的片段仍可回放。')); this.finish('interrupted').catch(e => this.onError(e)); };
       this.stream.getAudioTracks()[0].addEventListener('ended', () => { if (this.active && !this.stopping) { this.onError(new Error('麦克风已断开，正在保存收到的音频。')); this.finish('interrupted').catch(e => this.onError(e)); } });
-      this.active = true; this.runAt = performance.now(); this.recorder.start(2000);
+      this.active = true; this.runAt = performance.now(); this.recorder.start(2000); startListening(this);
       await patchRecord(record.id, { state: 'recording', mime: this.recorder.mimeType });
       this.timer = setInterval(() => {
         if (this.levels && !this.paused) {
@@ -428,40 +428,107 @@ function loadScript(file) {
   });
 }
 async function getEngine() {
-  if (!enginePromise) enginePromise=loadBilingual().catch(e=>{enginePromise=null;throw e;});
+  if (!enginePromise) enginePromise=loadBilingual().then(engine=>{
+    engineReady=true;
+    reportModel('SenseVoice 已就绪 · '+(location.protocol==='file:'?'本机文件':('本机已缓存 '+(hits+saved)+'/14 份，本次复用 '+hits+' 份')),totalBytes);
+    return engine;
+  }).catch(e=>{
+    enginePromise=null;engineReady=false;
+    reportModel('加载失败，可先录音。'+e.message);
+    $('#retry-engine').hidden=false;
+    throw e;
+  });
   return enginePromise;
 }
+const manifest = {"./sv-model-1.js":{"size":16777238,"hash":"g/mhgC2lYEl1I21/bilvWslOkZ5i+sX8Xji5I2d23e0="},"./sv-model-10.js":{"size":16777238,"hash":"C/qB34ZFfReS+dsfrU3tdoEmzG/9Yj+9d8qPTUr5rcY="},"./sv-model-11.js":{"size":16777238,"hash":"w2iMQnHIDKbz3+QwqSCFMxEi4aq+6/m8jRaU2YwqPMs="},"./sv-model-12.js":{"size":16777238,"hash":"R5lOZEz6PgWWKfks0gav4C3MMYKUe23p2zilKabCzuA="},"./sv-model-13.js":{"size":7018030,"hash":"AGuzRKkxeky7Ot7DIgS8UIhcpGdda+1ffpZwRc3qXa8="},"./sv-model-2.js":{"size":16777238,"hash":"aV5n4PhtLOz3d7cBGoKHODtDL2MV3xnG5CM27Uto+6U="},"./sv-model-3.js":{"size":16777238,"hash":"zlFghOtf5wgSAw8squN3Uj7VQy3LNk5wIEDHQWeW5QI="},"./sv-model-4.js":{"size":16777238,"hash":"I293EPSAoLv9Wev1GUiAS2YMMEFbAbBhFxLWSJ9vj40="},"./sv-model-5.js":{"size":16777238,"hash":"apaoFiy2u4LPkAFlF5TGUE6I9QDzBklF5vYLZZVfY1Y="},"./sv-model-6.js":{"size":16777238,"hash":"aM3GJ/3rqUO8Qvc3NusKRHaDfcHSfY9hzw0axuX4058="},"./sv-model-7.js":{"size":16777238,"hash":"PmFtrzb8QTLZ9JlhxH8VH9guk44TZv8ojYeHTn3MIWs="},"./sv-model-8.js":{"size":16777238,"hash":"wAZrHrE3M79s4IgJL9M4R2EC+Z3XAINT+5ZAsylBZas="},"./sv-model-9.js":{"size":16777238,"hash":"FWFV2lhbTuImeVshZICBS+8o2whUCJHE5Sj0Uuhjdg0="},"./sv-wasm-1.js":{"size":4235690,"hash":"dwu8y65se1Q7QRiV3mpGu8Lrvjf7PqJA538cioR8lzA="}};
+const totalBytes = Object.values(manifest).reduce((sum, entry)=>sum+entry.size,0);
+const modelStatus = document.querySelector('#model-status');
+const modelProgress = document.querySelector('#model-progress');
+let cache, completed, hits, saved, engineReady=false;
+function reportModel(message, bytes=completed) {
+  modelProgress.value = Math.min(100,100*bytes/totalBytes);
+  modelStatus.textContent = message;
+}
+async function prepareCache() {
+  completed=hits=saved=0;
+  reportModel('正在检查 SenseVoice 缓存');
+  try {
+    if(location.protocol!=='file:') cache=await caches.open('tingzheni-sensevoice-v1');
+  } catch { cache=null; }
+}
 async function readModelPart(file,label) {
+  const {size,hash}=manifest[file];
   if(location.protocol==='file:' || !window.ReadableStream){
     await loadScript(file);
-    const encoded=window.TingBinary;delete window.TingBinary;return encoded;
+    const encoded=window.TingBinary;
+    delete window.TingBinary;
+    completed+=size;
+    reportModel('从本机读取 · '+Math.floor(100*completed/totalBytes)+'%');
+    return encoded;
   }
+  const key=new URL(file,document.baseURI);
+  key.searchParams.set('version',hash);
+  async function valid(bytes) {
+    if(bytes.byteLength!==size)return false;
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return btoa(String.fromCharCode(...new Uint8Array(digest)))===hash;
+  }
+  try {
+    const response=await cache?.match(key);
+    if(response){
+      const bytes=await response.arrayBuffer();
+      if(await valid(bytes)){
+        hits++;completed+=size;
+        reportModel('读取本机缓存 · '+Math.floor(100*completed/totalBytes)+'%');
+        return new TextDecoder().decode(bytes).trim().slice(19,-2);
+      }
+      await cache.delete(key);
+    }
+  } catch { cache=null; }
   const controller=new AbortController();
   let timer;
   const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),60000);};
-  try{
+  try {
     arm();
-    const response=await fetch(file,{signal:controller.signal});
-    if(!response.ok)throw Error('读取 '+file+' 失败（HTTP '+response.status+'）。');
-    const reader=response.body.getReader(),decoder=new TextDecoder(),parts=[];
-    let received=0;
+    reportModel(label+' · 等待下载 · 缓存命中 '+hits+' 份');
+    const response=await fetch(key,{signal:controller.signal});
+    if(!response.ok)throw Error(file+' 下载失败（HTTP '+response.status+'）');
+    const reader=response.body.getReader(),bytes=new Uint8Array(size);
+    let received=0,last=0;
+    const start=performance.now();
     while(true){
       const {done,value}=await reader.read();
       if(done)break;
-      arm();received+=value.byteLength;parts.push(decoder.decode(value,{stream:true}));
-      showSpeech(label+' · 已读取 '+(received/1048576).toFixed(1)+' MiB');
+      arm();
+      bytes.set(value,received);received+=value.length;
+      const now=performance.now();
+      if(now-last>180 || received===size){
+        last=now;
+        const speed=(received/1048576*1000/Math.max(1,now-start)).toFixed(1);
+        reportModel('下载 '+Math.floor(100*(completed+received)/totalBytes)+'% · '+speed+' MiB/s · 已缓存 '+(hits+saved)+'/14 份',completed+received);
+      }
     }
-    parts.push(decoder.decode());
-    const payload=parts.join('').trim(),prefix='window.TingBinary="';
-    if(!payload.startsWith(prefix)||!payload.endsWith('";'))throw Error('识别文件格式异常：'+file);
-    return payload.slice(prefix.length,-2);
-  } catch(e){
-    if(controller.signal.aborted)throw Error('读取 '+file+' 已有 60 秒没有进展。可重新尝试，或先关闭实时转写，只录原声。');
-    throw e;
-  } finally{clearTimeout(timer);}
+    clearTimeout(timer);
+    if(received!==size || !await valid(bytes)) throw Error(file+' 文件不完整或版本不匹配，请检查部署。');
+    if(cache){
+      try {
+        const storage=await navigator.storage?.estimate?.();
+        if(!storage?.quota || storage.quota-storage.usage>size+64*1024*1024){
+          await cache.put(key,new Response(bytes));saved++;
+        }
+      } catch { cache=null; }
+    }
+    completed+=size;
+    return new TextDecoder().decode(bytes).trim().slice(19,-2);
+  } finally {clearTimeout(timer);}
 }
+function warmUp(){
+  if(!$('#dictate').checked || $('#dictate').disabled)return;
+  getEngine().catch(()=>{});
+}
+
 async function loadBilingual() {
-  showSpeech('正在读取双语引擎配置…');
+  await prepareCache(); $('#retry-engine').hidden=true;
   if(typeof DecompressionStream==='undefined')throw Error('当前浏览器缺少模型解压功能。请用新版系统浏览器打开，或关闭实时转写只录原声。');
   await loadScript('./sense-engine.js');
   const assets=window.TingSense; delete window.TingSense;
@@ -469,23 +536,23 @@ async function loadBilingual() {
     const parts=[];
     for(let i=0;i<assets[group];i++) {
       const label='正在读取双语'+(group==='model'?'模型':'引擎')+' '+(i+1)+' / '+assets[group];
-      showSpeech(label+' · 等待数据…');
+      
       const encoded=await readModelPart('./sv-'+group+'-'+(i+1)+'.js',label);
       if(typeof Uint8Array.fromBase64==='function') parts.push(Uint8Array.fromBase64(encoded));
       else { const raw=atob(encoded),bytes=new Uint8Array(raw.length);
         for(let j=0;j<bytes.length;j++) bytes[j]=raw.charCodeAt(j); parts.push(bytes); }
     }
-    showSpeech('正在本机解压双语'+(group==='model'?'模型':'引擎')+'…');
+    reportModel('正在本机解压双语'+(group==='model'?'模型':'引擎')+'…');
     return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   }
   const wasm=await unpack('wasm'), model=await unpack('model');
-  showSpeech('正在准备中英双语识别…');
+  reportModel('模型读取完成，正在启动识别…');
   const url=URL.createObjectURL(new Blob([assets.worker],{type:'application/javascript'}));
   const worker=new Worker(url); const listeners=new Map();
   return new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>fail('加载超时，请确认资源包完整并重试。'),150000);
     function fail(message) {
-      clearTimeout(timeout); URL.revokeObjectURL(url); enginePromise=null; worker.terminate();
+      clearTimeout(timeout); URL.revokeObjectURL(url); enginePromise=null; engineReady=false; worker.terminate();
       for(const callbacks of listeners.values()) callbacks.error?.({event:'error',message});
       listeners.clear(); reject(new Error(message));
     }
@@ -535,24 +602,53 @@ async function startListening(cap) {
   if (!$('#dictate').checked || !cap.active || cap.paused || cap.stopping) return;
   let recognizer, source, processor;
   try {
-    const model=await getEngine();
+    const loading=getEngine(); loading.catch(()=>{});
     if (generation!==token || !$('#dictate').checked || !cap.active || cap.paused || cap.stopping) return;
     const ctx=cap.context;
     if (!ctx) throw new Error('浏览器未能开启音频处理。可以先录音，结束后补转写。');
     await ctx.resume();
     if (generation!==token || !cap.active || cap.paused || cap.stopping) return;
     const offset=cap.duration;
-    recognizer=model.createSession(ctx.sampleRate);
+    const queue=[];
+    let waiting=true, ended=false;
+    const rate=ctx.sampleRate;
     source=ctx.createMediaStreamSource(cap.stream);
     processor=ctx.createScriptProcessor(4096,1,1);
     let flushed, fallback=offset, closed=false;
     const writes=new Set();
-    const session={source,processor,flush:()=>new Promise(resolve=>{
+    const session={source,processor,flush(){
+      ended=true;
+      if(waiting){
+        if(!queue.length)closed=true;
+        else { cap.pendingSpeech=(cap.pendingSpeech||0)+1; }
+        return Promise.resolve();
+      }
+      return flushReady();
+    }};
+    function flushReady(){return new Promise(resolve=>{
       const timer=setTimeout(()=>{ toast('本地转写未能及时收尾，请回听最后一句。'); done(); },60000);
       function done() { if(closed) return; closed=true; clearTimeout(timer); recognizer.remove();
         if(!live) draft(); Promise.allSettled([...writes]).then(resolve); }
       flushed=done; recognizer.retrieveFinalResult();
-    })};
+    });}
+    processor.onaudioprocess=e=>{
+      if(live!==session || !cap.active || cap.paused || cap.stopping)return;
+      if(!waiting) return recognizer.acceptWaveform(e.inputBuffer);
+      if(queue.length*4096>=rate*300){
+        cap.needsReplay=true;
+        $('#dictate').checked=false;
+        finishListening();
+        showSpeech('等待超过五分钟，原声继续录制。结束后请从已存录音补转写。');
+        return;
+      }
+      queue.push(e.inputBuffer.getChannelData(0).slice());
+    };
+    source.connect(processor);processor.connect(ctx.destination);
+    live=session;
+    if(!engineReady)showSpeech('正在录音，模型就绪后自动补转写开头。');
+    const model=await loading;
+    if(closed)return;
+    recognizer=model.createSession(rate);
     recognizer.on('partialresult',msg=>{
       if (live===session) draft(normalized(msg.result.partial));
     });
@@ -561,17 +657,25 @@ async function startListening(cap) {
       const seg=segmentFrom(msg.result,offset,fallback);
       if (seg) {
         fallback=seg.end ?? cap.duration;
-        const write=patchRecord(cap.recordId,r=>({segments:[...r.segments,seg],revision:r.revision+1})).then(requestRefresh);
+        const write=patchRecord(cap.recordId,r=>({segments:[...r.segments,seg].sort((a,b)=>a.start-b.start),revision:r.revision+1})).then(requestRefresh);
         writes.add(write); cap.task(write); write.then(()=>writes.delete(write),()=>writes.delete(write));
         if (live===session) { draft(); showSpeech('实时转写中 · 最近一句：'+seg.text); }
       }
       if(msg.flushed) flushed?.();
     });
     recognizer.on('error',()=>{ if(live===session) { $('#dictate').checked=false; finishListening(); showSpeech('识别中断，原声继续保存。'); } });
-    processor.onaudioprocess=e=>{ if(live===session && cap.active && !cap.paused && !cap.stopping) recognizer.acceptWaveform(e.inputBuffer); };
-    source.connect(processor); processor.connect(ctx.destination);
-    live=session; showSpeech('SenseVoice 正在听，短暂停顿后显示文字。');
+    waiting=false;
+    for(const samples of queue)recognizer.acceptWaveformFloat(samples,rate);
+    queue.length=0;
+    if(ended){
+      await flushReady();
+      cap.pendingSpeech--;
+      if(!cap.pendingSpeech && state.capture===cap && !cap.active && !cap.needsReplay)showSpeech('录音已结束，开头已处理，可回听校对。');
+    }else showSpeech('SenseVoice 正在听，短暂停顿后显示文字。');
   } catch(e) {
+    cap.needsReplay=true;
+    if(live?.processor===processor)live=null;
+    if(state.capture===cap)showSpeech('转写中断，请在录音结束后补转写。');
     recognizer?.remove(); source?.disconnect(); processor?.disconnect();
     if(generation===token) { $('#dictate').checked=false; showSpeech('原声继续保存。'+e.message); }
   }
@@ -756,11 +860,11 @@ async function startRecording() {
   try {
     if (converting) throw new Error('请等当前录音补转写完成。');
     await acquireMicrophoneLock();
-    if ($('#dictate').checked) await getEngine();
+    
     await putRecord(record); state.selected = record.id; state.tab = 'transcript';
     const capture = new Capture({ onChange: () => { drawCapture(); }, onError: e => { error(e, true); requestRefresh(); }, onEnd: cap => { if (!cap.finalizingSpeech) { stopListening(); showSpeech('录音已中断。可回听保存的部分。'); } if (cap.volatileAudio.length) state.memoryAudio.set(cap.recordId, [...cap.volatileAudio]); releaseMicrophoneLock(); state.audioKey = ''; requestRefresh(); } });
     state.capture = capture;
-    await capture.start(record); state.drafting = false; state.previousTake = null; startListening(capture); await refresh();
+    await capture.start(record); state.drafting = false; state.previousTake = null; await refresh();
 
   } catch (e) { releaseMicrophoneLock(); if (!state.capture?.active) {
       showSpeech(e.message || '录音未开始，请检查权限。');
@@ -778,7 +882,7 @@ async function finishRecording() {
     capture.finalizingSpeech = true;
     const finalSpeech = finishListening();
     await Promise.all([capture.finish(), finalSpeech]); await Promise.allSettled([...capture.tasks]);
-    draft(); showSpeech('录音已保存，可回听校对原文。');
+    draft(); showSpeech(capture.needsReplay?'录音已结束，请从已存录音补转写。':capture.pendingSpeech?'原声已保存，正在等待补转写，请保持页面打开。':'录音已保存，可回听校对原文。');
     if (capture.volatileAudio.length) state.memoryAudio.set(capture.recordId, [...capture.volatileAudio]);
     state.selected = capture.recordId;
     state.audioKey = ''; await refresh();
@@ -1127,7 +1231,7 @@ all('[data-close]').forEach(button => button.addEventListener('click', () => $('
 for (const selector of ['#settings', '#service-status']) bind(selector, 'click', async () => {
   $('#settings-dialog').showModal(); await storageInfo();
 });
-bind('#dictate', 'change', () => { if (!$('#dictate').checked) { stopListening(); showSpeech('听写已关闭'); } else if (state.capture?.active) startListening(state.capture); });
+bind('#dictate', 'change', () => { if (!$('#dictate').checked) { stopListening(); showSpeech('听写已关闭'); } else if (state.capture?.active) startListening(state.capture); else warmUp(); });
 bind('#backup-all','click',backupLibrary);
 bind('#restore', 'click', () => $('#restore-file').click());
 bind('#restore-file', 'change', async e => { const files = Array.from(e.target.files); e.target.value = ''; if (!files.length) return;
@@ -1208,7 +1312,8 @@ async function init() {
   if (!window.WebAssembly) { $('#dictate').checked = false; $('#dictate').disabled = true; showSpeech('此浏览器无法加载本地模型，请使用新版 Edge 或 Chrome。'); }
   await refresh();
 }
-init().catch(e => error(e, true));
+$('#retry-engine').onclick=()=>{ $('#dictate').checked=true; if(state.capture?.active && !live)startListening(state.capture);else warmUp(); };
+init().then(warmUp).catch(e => error(e, true));
 
 </script>
 </body>
